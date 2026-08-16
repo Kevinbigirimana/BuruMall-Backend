@@ -28,6 +28,8 @@ import { CategoriesModule } from './modules/categories/categories.module';
 import { ProductsModule } from './modules/products/products.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
 import { AddressesModule } from './modules/addresses/addresses.module';
+import { CartModule } from './modules/cart/cart.module';
+import { OrdersModule } from './modules/orders/orders.module';
 
 @Module({
   controllers: [AppController],
@@ -69,6 +71,8 @@ import { AddressesModule } from './modules/addresses/addresses.module';
     ProductsModule,
     InventoryModule,
     AddressesModule,
+    CartModule,
+    OrdersModule,
   ],
 })
 export class AppModule {}
