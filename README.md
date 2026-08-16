@@ -1,98 +1,172 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# BURUMAL API — Backend MVP1
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+BURUMAL is a Burundi-focused multi-vendor e-commerce marketplace backend built with NestJS, TypeScript, PostgreSQL (Supabase), Prisma, and Redis (Upstash).
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## Tech Stack
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+| Layer | Technology |
+|-------|------------|
+| Runtime | Node.js + TypeScript |
+| Framework | NestJS |
+| Database | PostgreSQL (Supabase) |
+| ORM | Prisma 7 |
+| Auth | JWT + Refresh Tokens |
+| Cache/Queue | Redis (Upstash) + BullMQ |
+| File Storage | ImageKit |
+| API Docs | Swagger/OpenAPI |
 
-## Project setup
+---
 
-```bash
-$ npm install
+## Project Structure
+
+```
+src/
+├── config/           # Environment configs
+├── common/           # Guards, decorators, filters, interceptors, DTOs
+├── database/         # PrismaService
+├── audit/            # AuditLog service (global)
+├── storage/          # ImageKit service (global)
+├── queue/            # BullMQ queue definitions
+└── modules/
+    ├── auth/         # Register, login, logout, OTP, refresh tokens
+    ├── users/        # User profiles, RBAC
+    ├── sellers/      # Seller registration, verification
+    ├── categories/   # Hierarchical categories
+    ├── products/     # Product CRUD, images, moderation
+    ├── inventory/    # Stock management
+    ├── addresses/    # Customer addresses
+    ├── cart/         # Persistent cart, server-side totals
+    ├── orders/       # Checkout, order lifecycle, state machine
+    ├── payments/     # Payment abstraction, webhooks, refunds
+    ├── delivery/     # Couriers, zones, tracking
+    ├── reviews/      # Verified purchase reviews
+    ├── notifications/# In-app + queue-based notifications
+    └── admin/        # Dashboard, audit logs, reports
 ```
 
-## Compile and run the project
+---
 
+## Getting Started
+
+### 1. Clone and install
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/YOUR_USERNAME/burumal-api.git
+cd burumal-api
+npm install
 ```
 
-## Run tests
-
+### 2. Configure environment
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cp .env.example .env
+# Fill in your values in .env
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+### 3. Run database migration
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npx prisma migrate dev
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 4. Start development server
+```bash
+npm run start:dev
+```
 
-## Resources
+### 5. API Documentation
+Open `http://localhost:3000/docs`
 
-Check out a few resources that may come in handy when working with NestJS:
+---
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## API Base URL
 
-## Support
+```
+http://localhost:3000/api/v1
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+---
 
-## Stay in touch
+## User Roles
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+| Role | Description |
+|------|-------------|
+| CUSTOMER | Default role — can shop, order, review |
+| SELLER | Verified seller — can list products, manage orders |
+| COURIER | Delivery courier |
+| ADMIN | Platform administrator |
+| FINANCE_ADMIN | Manages payments and refunds |
+| LOGISTICS_MANAGER | Manages couriers and deliveries |
+| CONTENT_MODERATOR | Moderates products and reviews |
+| MARKETING_MANAGER | Manages promotions |
+| SUPPORT_AGENT | Customer support access |
+| SUPER_ADMIN | Full access |
 
-## License
+---
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## Core Transaction Flow
+
+```
+SELLER creates product
+    ↓
+CUSTOMER adds to cart
+    ↓
+CUSTOMER checks out → Order created, inventory reserved
+    ↓
+CUSTOMER pays → Payment initiated
+    ↓
+Payment webhook confirms → Order marked PAID
+    ↓
+SELLER confirms → PROCESSING → READY_FOR_PICKUP
+    ↓
+COURIER assigned → PICKED_UP → IN_TRANSIT → OUT_FOR_DELIVERY
+    ↓
+CUSTOMER receives → DELIVERED → COMPLETED
+    ↓
+CUSTOMER reviews product and seller
+```
+
+---
+
+## Payment Providers
+
+| Provider | Status |
+|----------|--------|
+| MOCK | ✅ Working (dev/test) |
+| Mobile Money | 🔲 Stub ready — awaiting API credentials |
+| Bank Transfer | 🔲 Stub ready — awaiting API credentials |
+| BurundiPay | 🔲 Stub ready — awaiting API credentials |
+
+### Testing payments in development
+1. Initiate payment with provider `MOCK`
+2. Note the `transactionReference` in the response
+3. Call `POST /api/v1/payments/mock/confirm/:reference`
+4. Order will move to `PAID` status
+
+---
+
+## Environment Variables
+
+See `.env.example` for all required variables.
+
+---
+
+## Git Branches
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | Production-ready code |
+| `develop` | Active development |
+| `feature/*` | New features |
+| `fix/*` | Bug fixes |
+| `hotfix/*` | Production hotfixes |
+
+---
+
+## Development Phases Completed
+
+- ✅ Phase 1 — Project setup, database, auth, users, RBAC
+- ✅ Phase 2 — Sellers, categories, products, inventory, addresses, ImageKit
+- ✅ Phase 3 — Cart, checkout, orders, order state machine
+- ✅ Phase 4 — Payment abstraction, providers, webhooks, refunds
+- ✅ Phase 5 — Delivery, couriers, zones, tracking
+- ✅ Phase 6 — Reviews, notifications, admin, audit logs

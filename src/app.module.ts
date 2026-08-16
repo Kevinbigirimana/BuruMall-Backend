@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { BullModule } from '@nestjs/bull';
 
 // Config
 import appConfig from './config/app.config';
@@ -32,6 +33,9 @@ import { CartModule } from './modules/cart/cart.module';
 import { OrdersModule } from './modules/orders/orders.module';
 import { PaymentsModule } from './modules/payments/payments.module';
 import { DeliveryModule } from './modules/delivery/delivery.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { AdminModule } from './modules/admin/admin.module';
 
 @Module({
   controllers: [AppController],
@@ -60,6 +64,27 @@ import { DeliveryModule } from './modules/delivery/delivery.module';
       },
     ]),
 
+    // ─── Redis / BullMQ ───────────────────────────────────────
+    BullModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => {
+        const redisUrl = configService.get<string>('redis.url') || 'redis://localhost:6379';
+        const url = new URL(redisUrl);
+        const isTls = redisUrl.startsWith('rediss://');
+
+        return {
+          redis: {
+            host: url.hostname,
+            port: parseInt(url.port || '6379', 10),
+            password: url.password || undefined,
+            username: url.username || undefined,
+            tls: isTls ? {} : undefined,
+          },
+        };
+      },
+    }),
+
     // ─── Core ─────────────────────────────────────────────────
     PrismaModule,
     AuditModule,
@@ -77,6 +102,9 @@ import { DeliveryModule } from './modules/delivery/delivery.module';
     OrdersModule,
     PaymentsModule,
     DeliveryModule,
+    ReviewsModule,
+    NotificationsModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
