@@ -1,6 +1,7 @@
 import { Injectable, Logger, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import ImageKit from 'imagekit';
+import type { File as MulterFile } from 'multer';
 
 @Injectable()
 export class StorageService {
@@ -16,7 +17,7 @@ export class StorageService {
   }
 
   async uploadProductImage(
-    file: Express.Multer.File,
+    file: MulterFile,
     productId: string,
   ): Promise<{ url: string; fileId: string }> {
     try {

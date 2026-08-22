@@ -24,6 +24,7 @@ import {
   ApiConsumes,
   ApiBody,
 } from '@nestjs/swagger';
+import type { File as MulterFile } from 'multer';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -139,7 +140,7 @@ export class ProductsController {
         ],
       }),
     )
-    file: Express.Multer.File,
+    file: MulterFile,
     @Body('isPrimary') isPrimary: boolean,
   ) {
     const data = await this.productsService.uploadProductImage(

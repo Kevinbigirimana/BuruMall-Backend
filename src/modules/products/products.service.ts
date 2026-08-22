@@ -10,6 +10,7 @@ import { SellersRepository } from '../sellers/sellers.repository';
 import { CategoriesRepository } from '../categories/categories.repository';
 import { StorageService } from '../../storage/storage.service';
 import { AuditService } from '../../audit/audit.service';
+import type { File as MulterFile } from 'multer';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { ModerateProductDto } from './dto/moderate-product.dto';
@@ -160,7 +161,7 @@ export class ProductsService {
   async uploadProductImage(
     userId: string,
     productId: string,
-    file: Express.Multer.File,
+    file: MulterFile,
     isPrimary: boolean,
   ) {
     const product = await this.productsRepo.findById(productId);
