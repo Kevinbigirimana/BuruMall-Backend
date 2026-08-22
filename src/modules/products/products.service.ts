@@ -10,7 +10,7 @@ import { SellersRepository } from '../sellers/sellers.repository';
 import { CategoriesRepository } from '../categories/categories.repository';
 import { StorageService } from '../../storage/storage.service';
 import { AuditService } from '../../audit/audit.service';
-import type { File as MulterFile } from 'multer';
+import { MulterFile } from '../../common/types/multer.type';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { ModerateProductDto } from './dto/moderate-product.dto';

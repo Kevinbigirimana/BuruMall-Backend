@@ -1,7 +1,7 @@
 import { Injectable, Logger, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import ImageKit from 'imagekit';
-import type { File as MulterFile } from 'multer';
+import { MulterFile } from '../common/types/multer.type';
 
 @Injectable()
 export class StorageService {
