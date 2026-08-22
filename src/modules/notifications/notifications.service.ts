@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bull';
-import { Queue } from 'bull';
+import type { Queue } from 'bull';
 import { PrismaService } from '../../database/prisma.service';
 import { NotificationChannel } from '@prisma/client';
 import { getPaginationParams, buildPaginationMeta, PaginationDto } from '../../common/dto/pagination.dto';

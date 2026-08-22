@@ -194,8 +194,8 @@ export class PaymentsService {
         data: {
           status: paymentStatus,
           metadata: {
-            ...(payment.metadata as object),
-            webhookResult: result,
+            ...(payment.metadata as Record<string, unknown>),
+            webhookResult: result as unknown as Record<string, unknown>,
           },
           ...(result.failureReason && { failureReason: result.failureReason }),
         },

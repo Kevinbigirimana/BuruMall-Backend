@@ -54,6 +54,9 @@
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.7.3",
+    "@types/multer": "^2.2.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
     "uuid": "^14.0.1"
   },
   "devDependencies": {
