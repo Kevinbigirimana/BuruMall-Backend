@@ -44,32 +44,30 @@ async function bootstrap() {
   );
 
   // ─── Swagger ──────────────────────────────────────────────────
-  if (process.env.NODE_ENV !== 'production') {
-    const config = new DocumentBuilder()
-      .setTitle('BURUMAL API')
-      .setDescription('BURUMAL Marketplace Backend API — MVP1')
-      .setVersion('1.0')
-      .addBearerAuth()
-      .addTag('Auth', 'Authentication & authorization')
-      .addTag('Users', 'User management')
-      .addTag('Sellers', 'Seller management')
-      .addTag('Categories', 'Product categories')
-      .addTag('Products', 'Product management')
-      .addTag('Inventory', 'Inventory management')
-      .addTag('Cart', 'Shopping cart')
-      .addTag('Orders', 'Order management')
-      .addTag('Payments', 'Payment processing')
-      .addTag('Delivery', 'Delivery management')
-      .addTag('Reviews', 'Reviews & ratings')
-      .addTag('Notifications', 'Notifications')
-      .addTag('Admin', 'Admin operations')
-      .build();
+  const config = new DocumentBuilder()
+    .setTitle('BURUMAL API')
+    .setDescription('BURUMAL Marketplace Backend API — MVP1')
+    .setVersion('1.0')
+    .addBearerAuth()
+    .addTag('Auth', 'Authentication & authorization')
+    .addTag('Users', 'User management')
+    .addTag('Sellers', 'Seller management')
+    .addTag('Categories', 'Product categories')
+    .addTag('Products', 'Product management')
+    .addTag('Inventory', 'Inventory management')
+    .addTag('Cart', 'Shopping cart')
+    .addTag('Orders', 'Order management')
+    .addTag('Payments', 'Payment processing')
+    .addTag('Delivery', 'Delivery management')
+    .addTag('Reviews', 'Reviews & ratings')
+    .addTag('Notifications', 'Notifications')
+    .addTag('Admin', 'Admin operations')
+    .build();
 
-    const document = SwaggerModule.createDocument(app, config);
-    SwaggerModule.setup('docs', app, document, {
-      swaggerOptions: { persistAuthorization: true },
-    });
-  }
+  const document = SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('docs', app, document, {
+    swaggerOptions: { persistAuthorization: true },
+  });
 
   // ─── Start ────────────────────────────────────────────────────
   const port = process.env.PORT || 3000;
